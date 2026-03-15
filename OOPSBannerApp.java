@@ -1,90 +1,75 @@
+import java.util.HashMap;
+import java.util.Map;
+
 public class OOPSBannerApp {
 
-    static class CharacterPatternMap {
+    /**
+     * Method to create and return the character pattern map
+     */
+    public static Map<Character, String[]> createCharacterPatterns() {
 
-        private final char character;
-        private final String[] pattern;
+        Map<Character, String[]> patternMap = new HashMap<>();
 
-        public CharacterPatternMap(char character, String[] pattern) {
-            this.character = character;
-            this.pattern = pattern;
-        }
+        patternMap.put('O', new String[]{
+                " ***** ",
+                "*     *",
+                "*     *",
+                "*     *",
+                "*     *",
+                "*     *",
+                " ***** "
+        });
 
-        public char getCharacter() {
-            return character;
-        }
+        patternMap.put('P', new String[]{
+                "****** ",
+                "*     *",
+                "*     *",
+                "****** ",
+                "*      ",
+                "*      ",
+                "*      "
+        });
 
-        public String[] getPattern() {
-            return pattern;
-        }
+        patternMap.put('S', new String[]{
+                " ***** ",
+                "*      ",
+                "*      ",
+                " ***** ",
+                "      *",
+                "      *",
+                " ***** "
+        });
+
+        return patternMap;
     }
 
-    public static String[] getCharacterPattern(char ch, CharacterPatternMap[] patterns) {
-        for (CharacterPatternMap cp : patterns) {
-            if (cp.getCharacter() == ch) {
-                return cp.getPattern();
-            }
-        }
-        return null;
-    }
+    /**
+     * Method to render the banner message
+     */
+    public static void printBanner(String message, Map<Character, String[]> patternMap) {
 
-    public static void printBanner(String word, CharacterPatternMap[] patterns) {
+        for (int row = 0; row < 7; row++) {
 
-        int height = 7;
+            StringBuilder line = new StringBuilder();
 
-        for (int row = 0; row < height; row++) {
+            for (char ch : message.toCharArray()) {
+                String[] pattern = patternMap.get(ch);
 
-            StringBuilder lineBuilder = new StringBuilder();
-
-            for (int i = 0; i < word.length(); i++) {
-                String[] charPattern = getCharacterPattern(word.charAt(i), patterns);
-                if (charPattern != null) {
-                    lineBuilder.append(charPattern[row]).append("  ");
+                if (pattern != null) {
+                    line.append(pattern[row]).append("   ");
                 }
             }
 
-            System.out.println(lineBuilder.toString());
+            System.out.println(line);
         }
     }
 
     public static void main(String[] args) {
 
-        String[] patternO = {
-                " ***** ",
-                "*     *",
-                "*     *",
-                "*     *",
-                "*     *",
-                "*     *",
-                " ***** "
-        };
+        Map<Character, String[]> patternMap = createCharacterPatterns();
 
-        String[] patternP = {
-                " ***** ",
-                "*     *",
-                "*     *",
-                " ***** ",
-                "*      ",
-                "*      ",
-                "*      "
-        };
+        String message = "OOPS";
 
-        String[] patternS = {
-                " ***** ",
-                "*      ",
-                "*      ",
-                " ***** ",
-                "      *",
-                "      *",
-                " ***** "
-        };
-
-        CharacterPatternMap[] patterns = {
-                new CharacterPatternMap('O', patternO),
-                new CharacterPatternMap('P', patternP),
-                new CharacterPatternMap('S', patternS)
-        };
-
-        printBanner("OOPS", patterns);
+        printBanner(message, patternMap);
     }
 }
