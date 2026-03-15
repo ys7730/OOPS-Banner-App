@@ -1,57 +1,90 @@
 public class OOPSBannerApp {
 
+    static class CharacterPatternMap {
+
+        private final char character;
+        private final String[] pattern;
+
+        public CharacterPatternMap(char character, String[] pattern) {
+            this.character = character;
+            this.pattern = pattern;
+        }
+
+        public char getCharacter() {
+            return character;
+        }
+
+        public String[] getPattern() {
+            return pattern;
+        }
+    }
+
+    public static String[] getCharacterPattern(char ch, CharacterPatternMap[] patterns) {
+        for (CharacterPatternMap cp : patterns) {
+            if (cp.getCharacter() == ch) {
+                return cp.getPattern();
+            }
+        }
+        return null;
+    }
+
+    public static void printBanner(String word, CharacterPatternMap[] patterns) {
+
+        int height = 7;
+
+        for (int row = 0; row < height; row++) {
+
+            StringBuilder lineBuilder = new StringBuilder();
+
+            for (int i = 0; i < word.length(); i++) {
+                String[] charPattern = getCharacterPattern(word.charAt(i), patterns);
+                if (charPattern != null) {
+                    lineBuilder.append(charPattern[row]).append("  ");
+                }
+            }
+
+            System.out.println(lineBuilder.toString());
+        }
+    }
+
     public static void main(String[] args) {
 
-        // Step 1: Create String array for 7 lines
-        String[] banner = new String[7];
+        String[] patternO = {
+                " ***** ",
+                "*     *",
+                "*     *",
+                "*     *",
+                "*     *",
+                "*     *",
+                " ***** "
+        };
 
-        // Step 2: Populate array using String.join()
+        String[] patternP = {
+                " ***** ",
+                "*     *",
+                "*     *",
+                " ***** ",
+                "*      ",
+                "*      ",
+                "*      "
+        };
 
-        banner[0] = String.join("",
-                "  *****   ",
-                "  *****   ",
-                "  ******  ",
-                "  ******  ");
+        String[] patternS = {
+                " ***** ",
+                "*      ",
+                "*      ",
+                " ***** ",
+                "      *",
+                "      *",
+                " ***** "
+        };
 
-        banner[1] = String.join("",
-                " *     *  ",
-                " *     *  ",
-                " *     *  ",
-                " *        ");
+        CharacterPatternMap[] patterns = {
+                new CharacterPatternMap('O', patternO),
+                new CharacterPatternMap('P', patternP),
+                new CharacterPatternMap('S', patternS)
+        };
 
-        banner[2] = String.join("",
-                " *     *  ",
-                " *     *  ",
-                " *     *  ",
-                " *        ");
-
-        banner[3] = String.join("",
-                " *     *  ",
-                " *     *  ",
-                " ******   ",
-                "  *****   ");
-
-        banner[4] = String.join("",
-                " *     *  ",
-                " *     *  ",
-                " *        ",
-                "       *  ");
-
-        banner[5] = String.join("",
-                " *     *  ",
-                " *     *  ",
-                " *        ",
-                " *     *  ");
-
-        banner[6] = String.join("",
-                "  *****   ",
-                "  *****   ",
-                " *        ",
-                "  *****   ");
-
-        // Step 3: Use enhanced for loop to print
-        for (String line : banner) {
-            System.out.println(line);
-        }
+        printBanner("OOPS", patterns);
     }
 }
